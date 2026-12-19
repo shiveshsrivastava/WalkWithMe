@@ -1,0 +1,44 @@
+# Data (large, not versioned)
+data/raw/
+data/processed/
+data/seattle/
+
+# Training / export artifacts
+runs/
+exports/
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.ckpt
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets (API keys)
+.env
+
+# Dataset YAMLs are written by src/tools/build_dataset.py with this machine's absolute data path
+configs/ped_v*.yaml
+
+# Report and presentation are submitted separately
+docs/report/
+docs/presentation/
+
+# Demo / pipeline outputs and downloaded weights (placeholders kept)
+results/*
+!results/README.md
+checkpoints/*
+!checkpoints/README.md
+
+
+# Tests are kept locally, not published
+tests/

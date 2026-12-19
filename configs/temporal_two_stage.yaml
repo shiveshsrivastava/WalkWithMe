@@ -1,0 +1,35 @@
+# Temporal config for the TWO-STAGE pipeline (detector proposals -> crop state classifier), 30 fps.
+# conf = classifier probability of the state (not detector score), so floors are higher than in
+# configs/temporal.yaml. Walk floor 0.9: 0 false walks on crops val and on the Pixel day test set.
+# Safety bias: false "walk" is far worse than a missed/delayed "walk".
+
+# Per-frame box sanity & confidence floors
+conf_walk: 0.90
+conf_dont_walk: 0.50
+conf_countdown: 0.50
+max_box_frac: 0.40       # reject giant motion-blur / full-frame glitch boxes
+min_box_px: 8.0
+
+# Perpendicular / multi-signal safety guard
+block_walk_on_conflict: true
+conf_conflict_stop: 0.50 # any dont_walk/countdown >= this blocks a walk transition
+
+# Primary box tracking across frames
+track_iou_min: 0.20
+max_center_jump_frac: 0.15
+
+# Hysteresis / K-of-M confirmation windows (30 fps)
+walk_k: 6                # require >= 6 walk frames out of last 7
+walk_m: 7
+walk_min_consec: 4       # AND at least 4 consecutive walk frames at confirmation
+stop_k: 3                # faster confirmation for dont_walk / countdown (3 of 4)
+stop_m: 4
+
+# Grace / hold frames during brief misses or 1 Hz countdown blinking
+walk_hold_frames: 4          # ~0.13s
+stop_hold_frames: 18         # ~0.60s
+countdown_hold_frames: 20    # ~0.67s (bridges half-second hand-off blink)
+countdown_sticky_on_dont: 18 # treat brief dont_walk flickers inside countdown as countdown
+
+# TTS announcement cooldown (seconds) to avoid repeat chatter
+announce_cooldown_sec: 5.0
