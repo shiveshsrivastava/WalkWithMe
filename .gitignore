@@ -40,5 +40,3 @@ checkpoints/*
 !checkpoints/README.md
 
 
-# Tests are kept locally, not published
-tests/
